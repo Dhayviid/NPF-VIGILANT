@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "postbuild": "node --input-type=module -e \"import { copyFile } from 'node:fs/promises'; await copyFile('dist/index.html', 'dist/404.html')\"",
     "lint": "oxlint",
     "preview": "vite preview"
   },
